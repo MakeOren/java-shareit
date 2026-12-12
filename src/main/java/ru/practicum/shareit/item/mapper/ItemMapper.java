@@ -1,7 +1,12 @@
 package ru.practicum.shareit.item.mapper;
 
+import ru.practicum.shareit.booking.dto.BookingShortDto;
+import ru.practicum.shareit.item.dto.CommentDto;
+import ru.practicum.shareit.item.dto.ItemDetailsDto;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.item.model.Item;
+
+import java.util.List;
 
 public final class ItemMapper {
     private ItemMapper() {
@@ -23,5 +28,18 @@ public final class ItemMapper {
         item.setDescription(dto.getDescription());
         item.setAvailable(dto.getAvailable());
         return item;
+    }
+
+    public static ItemDetailsDto toItemDetailsDto(Item item, BookingShortDto lastBooking,
+                                                  BookingShortDto nextBooking, List<CommentDto> comments) {
+        ItemDetailsDto dto = new ItemDetailsDto();
+        dto.setId(item.getId());
+        dto.setName(item.getName());
+        dto.setDescription(item.getDescription());
+        dto.setAvailable(item.getAvailable());
+        dto.setLastBooking(lastBooking);
+        dto.setNextBooking(nextBooking);
+        dto.setComments(comments);
+        return dto;
     }
 }

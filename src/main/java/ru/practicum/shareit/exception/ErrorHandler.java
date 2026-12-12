@@ -29,4 +29,16 @@ public class ErrorHandler {
     public Map<String, String> handleBadRequest(Exception e) {
         return Map.of("error", "Некорректный запрос: " + e.getMessage());
     }
+
+    @ExceptionHandler(BadRequestException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleBadRequestException(BadRequestException e) {
+        return Map.of("error", e.getMessage());
+    }
+
+    @ExceptionHandler(ForbiddenException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public Map<String, String> handleForbiddenException(ForbiddenException e) {
+        return Map.of("error", e.getMessage());
+    }
 }
